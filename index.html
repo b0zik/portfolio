@@ -136,7 +136,7 @@ CASES.forEach(([name,ids],ci)=>{
   // большой слайд показывает выбранный; маленькие стоят на месте, выбранный обведён
   const half=Math.ceil(ids.length/2); // слайды читаются по строкам слева направо
   const stage=document.createElement("div"); stage.className="s big"; stage.style.gridColumn="1 / span 2"; stage.style.gridRow="1 / span 2";
-  const bigImg=document.createElement("img"); if(ci>0) bigImg.loading="lazy"; stage.append(bigImg); grid.append(stage);
+  const bigImg=document.createElement("img"); stage.append(bigImg); grid.append(stage);
   const thumbs=ids.map((id,i)=>{
     const b=document.createElement("button"); b.type="button"; b.className="s";
     b.setAttribute("aria-label",`Показать крупно: ${name}, слайд ${i+1}`);
@@ -144,14 +144,25 @@ CASES.forEach(([name,ids],ci)=>{
     b.style.gridRow=i<half?1:2; b.style.gridColumn=3+i%half;
     b.append(im); b.onclick=()=>pick(i); grid.append(b); return b;
   });
-  const pick=i=>{bigImg.src=`img/${ids[i]}.jpg`; bigImg.alt=`${name}, слайд ${i+1}`; thumbs.forEach((t,k)=>t.setAttribute("aria-current",k===i));};
+  // сначала мгновенно показываем уже загруженную миниатюру, затем подменяем на чёткую версию
+  let now=0;
+  const pick=i=>{
+    now=i; thumbs.forEach((t,k)=>t.setAttribute("aria-current",k===i));
+    bigImg.alt=`${name}, слайд ${i+1}`;
+    const full=`img/${ids[i]}.webp`, pre=new Image();
+    pre.src=full;
+    if(pre.complete) bigImg.src=full;
+    else{ bigImg.src=`t/${ids[i]}.jpg`; pre.onload=()=>{ if(now===i) bigImg.src=full; }; }
+  };
+  // когда блок подходит к экрану, заранее подгружаем его крупные слайды
+  new IntersectionObserver((en,ob)=>{ if(en[0].isIntersecting){ ob.disconnect(); ids.forEach(id=>{new Image().src=`img/${id}.webp`;}); } },{rootMargin:"600px"}).observe(el);
   pick(0);
   root.append(el);
 });
 
 
 const long=document.getElementById("long");
-for(let i=1;i<=10;i++){const im=document.createElement("img");im.src=`img/rich-${String(i).padStart(2,"0")}.jpg`;im.alt=i===1?"Рич-контент стульев":"";im.width=800;im.height=500;im.loading="lazy";long.append(im);}
+for(let i=1;i<=10;i++){const im=document.createElement("img");im.src=`img/rich-${String(i).padStart(2,"0")}.webp`;im.alt=i===1?"Рич-контент стульев":"";im.width=800;im.height=500;im.loading="lazy";long.append(im);}
 </script>
 </body>
 </html>
