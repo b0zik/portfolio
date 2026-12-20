@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Портфолио карточек для маркетплейсов</title>
+<meta name="claude:search" content="Портфолио дизайнера инфографики и рич-контента для Wildberries, Ozon и Яндекс Маркета. Каждая карточка мебели показана блоком: один большой слайд и сетка маленьких рядом, нажатие на маленький слайд показывает его в большом. Внизу длинная страница рич-контента. Чёрная страница без акцентных цветов, галерея работ, кейсы.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geologica:wght@300;400;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  /* layout: чёрный зал без акцентов; каждая карточка собрана блоком: большой слайд на две строки и сетка маленьких */
+  --night:#0b0b0b;      /* фон */
+  --panel:#171717;      /* подложка слайдов */
+  --chalk:#f2f2f0;      /* текст */
+  --dim:#7d7d7a;        /* тихий текст */
+  --edge:#262626;       /* линии */
+  --font:"Geologica","Helvetica Neue",Arial,sans-serif;
+  --gutter:clamp(16px,5vw,80px);
+  --gap:10px;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--night);color:var(--chalk);font:300 17px/1.5 var(--font);-webkit-font-smoothing:antialiased}
+img{max-width:100%;display:block}
+h1,h2,p{margin:0}
+button{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--chalk);outline-offset:3px}
+
+.hero{padding:clamp(40px,6vw,88px) var(--gutter) clamp(36px,5vw,72px)}
+.hero h1{font-weight:600;font-size:clamp(26px,3.4vw,48px);line-height:1.1;letter-spacing:-.03em}
+.hero p{margin-top:10px;color:var(--dim);font-size:16px}
+
+.case{padding:0 var(--gutter);margin-bottom:clamp(56px,7vw,104px)}
+.case h2{font-weight:400;font-size:15px;color:var(--dim);margin-bottom:14px}
+.grid{--w:min(230px,calc((100vw - 2*var(--gutter) - (var(--cols) - 1)*var(--gap))/var(--cols)));
+  display:grid;grid-template-rows:repeat(2,calc(var(--w)*4/3));grid-auto-columns:var(--w);grid-auto-flow:column;gap:var(--gap)}
+.s{padding:0;border:0;background:var(--panel);border-radius:12px;overflow:hidden;cursor:pointer;display:block;min-width:0}
+.s img{width:100%;height:100%;object-fit:cover;transition:transform .35s ease}
+.s:hover img{transform:scale(1.03)}
+.s.big{grid-row:span 2;grid-column:span 2;border-radius:18px}
+div.s{cursor:default}
+div.s:hover img{transform:none}
+button.s{opacity:.6;transition:opacity .2s}
+button.s:hover{opacity:1}
+button.s[aria-current="true"]{opacity:1;outline:2px solid var(--chalk);outline-offset:-2px}
+
+.rich{padding:0 var(--gutter)}
+.rich h2{font-weight:400;font-size:15px;color:var(--dim);margin-bottom:14px}
+.long{border-radius:18px;overflow-y:auto;height:min(80vh,820px);max-width:760px;background:var(--panel);scrollbar-width:thin;scrollbar-color:#555 transparent}
+.long img{width:100%;height:auto}
+
+.live{padding:clamp(56px,7vw,104px) var(--gutter) 0}
+.live h2{font-weight:400;font-size:15px;color:var(--dim);margin-bottom:14px}
+.links{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:var(--gap)}
+.links a{display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding:22px 24px;border:1px solid var(--edge);border-radius:14px;text-decoration:none;color:var(--chalk)}
+.links a:hover{background:var(--chalk);color:var(--night);border-color:var(--chalk)}
+.links span{font-weight:600;font-size:clamp(18px,1.8vw,24px);letter-spacing:-.02em}
+.links small{font-size:14px;opacity:.6}
+.contact{margin-top:clamp(64px,8vw,120px);padding:clamp(48px,7vw,104px) var(--gutter);border-top:1px solid var(--edge)}
+.contact h2{font-weight:600;font-size:clamp(30px,5vw,76px);line-height:1;letter-spacing:-.04em;text-wrap:balance;max-width:14ch}
+.contact .tg{display:inline-block;margin-top:28px;font-weight:400;font-size:clamp(18px,2vw,26px);color:var(--chalk);text-underline-offset:6px}
+footer{padding:0 var(--gutter) 32px;color:var(--dim);font-size:14px}
+
+
+@media (max-width:760px){
+  .grid{grid-template-rows:none;grid-auto-flow:row;grid-auto-columns:auto;grid-template-columns:repeat(3,minmax(0,1fr))}
+  .s{aspect-ratio:3/4}
+  .s{grid-row:auto!important;grid-column:auto!important}
+  .s.big{grid-column:1/-1!important}
+}
+@media (prefers-reduced-motion:reduce){.s img{transition:none}}
+</style>
+</head>
+<body>
+<main>
+<div class="hero">
+  <h1>Инфографика для маркетплейсов</h1>
+  <p>Wildberries, Ozon, Яндекс Маркет</p>
+</div>
+
+<div id="works"></div>
+
+<section class="rich" id="rich">
+  <h2>Рич-контент</h2>
+  <div class="long" id="long" tabindex="0" aria-label="Рич-контент стульев, прокрутите вниз"></div>
+</section>
+
+<section class="live" id="live">
+  <h2>Эти карточки в продаже</h2>
+  <div class="links">
+    <a href="https://www.wildberries.uz/brands/312247181-sofitta/stulya"><span>Sofitta</span><small>Wildberries</small></a>
+    <a href="https://www.ozon.uz/seller/sofitta/"><span>Sofitta</span><small>Ozon</small></a>
+    <a href="https://market.yandex.ru/business--sofitta/216621107"><span>Sofitta</span><small>Яндекс Маркет</small></a>
+    <a href="https://www.wildberries.uz/brands/312301019-stolotto"><span>Stolotto</span><small>Wildberries</small></a>
+    <a href="https://market.yandex.ru/business--stolotto/216774077"><span>Stolotto</span><small>Яндекс Маркет</small></a>
+  </div>
+</section>
+
+<div class="contact" id="contact">
+  <h2>Разработаю карточку для вашего товара</h2>
+  <a class="tg" href="https://t.me/b0zik">Telegram: @b0zik</a>
+</div>
+</main>
+<footer>Работы выполнены для брендов Sofitta и Stolotto.</footer>
+
+
+<script>
+// Карточки по порядку. Большой слайд показывает выбранный, все слайды стоят рядом сеткой в две строки.
+const r=(k,a,b)=>Array.from({length:b-a+1},(_,i)=>`${k}-${String(a+i).padStart(2,"0")}`);
+const CASES=[
+ ["Стулья для кухни",r("new",0,4)],
+ ["Стул-кресло",["03-00",...r("03",6,10),"03-01","03-02"]],
+ ["Барные стулья",["02-00",...r("02",6,10),"02-01","02-02"]],
+ ["Стулья с подлокотниками",["04-00",...r("04",6,10),"04-01","04-02"]],
+ ["Комплект для кухни",["01-00",...r("01",3,8),"01-01"]],
+ ["Стулья, мелкая рогожка",["12-04","12-05","12-06","12-10","12-07","12-08","12-09","12-00"]],
+ ["Пуфик овальный",["05-00",...r("05",2,6)]],
+ ["Пуфик круглый",["06-00",...r("06",2,6)]],
+ ["Пуфик складной",["07-01","07-02","07-03","07-04"]],
+ ["Стулья для кухни",["11-00",...r("11",4,7)]],
+ ["Табуретка",["10-00","10-04","10-05","10-06"]],
+ ["Стеллаж напольный",r("08",0,5)],
+ ["Полка для микроволновки",r("09",0,5)],
+ ["Сервисные слайды",["sv-00","sv-03","sv-02","sv-04","sv-01"]],
+];
+const root=document.getElementById("works");
+
+CASES.forEach(([name,ids],ci)=>{
+  const el=document.createElement("section"); el.className="case";
+  el.innerHTML=`<h2></h2><div class="grid"></div>`;
+  el.querySelector("h2").textContent=name;
+  const grid=el.querySelector(".grid");
+  grid.style.setProperty("--cols",2+Math.ceil(ids.length/2));
+  // большой слайд показывает выбранный; маленькие стоят на месте, выбранный обведён
+  const half=Math.ceil(ids.length/2); // слайды читаются по строкам слева направо
+  const stage=document.createElement("div"); stage.className="s big"; stage.style.gridColumn="1 / span 2"; stage.style.gridRow="1 / span 2";
+  const bigImg=document.createElement("img"); if(ci>0) bigImg.loading="lazy"; stage.append(bigImg); grid.append(stage);
+  const thumbs=ids.map((id,i)=>{
+    const b=document.createElement("button"); b.type="button"; b.className="s";
+    b.setAttribute("aria-label",`Показать крупно: ${name}, слайд ${i+1}`);
+    const im=document.createElement("img"); im.src=`t/${id}.jpg`; im.alt=""; if(ci>0) im.loading="lazy";
+    b.style.gridRow=i<half?1:2; b.style.gridColumn=3+i%half;
+    b.append(im); b.onclick=()=>pick(i); grid.append(b); return b;
+  });
+  const pick=i=>{bigImg.src=`img/${ids[i]}.jpg`; bigImg.alt=`${name}, слайд ${i+1}`; thumbs.forEach((t,k)=>t.setAttribute("aria-current",k===i));};
+  pick(0);
+  root.append(el);
+});
+
+
+const long=document.getElementById("long");
+for(let i=1;i<=10;i++){const im=document.createElement("img");im.src=`img/rich-${String(i).padStart(2,"0")}.jpg`;im.alt=i===1?"Рич-контент стульев":"";im.width=800;im.height=500;im.loading="lazy";long.append(im);}
+</script>
+</body>
+</html>
